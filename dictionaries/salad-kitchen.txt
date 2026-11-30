@@ -24,6 +24,7 @@ fumadocs
 gbps
 gpuz
 hmac
+hyperv
 icmpv
 iifname
 interruptible
@@ -47,6 +48,7 @@ nftables
 ookla
 orama
 radianite
+regdb
 rica
 ryzen
 sint

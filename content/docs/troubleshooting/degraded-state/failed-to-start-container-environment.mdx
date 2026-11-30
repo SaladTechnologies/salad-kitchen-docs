@@ -19,10 +19,58 @@ it failed to start. Either way, container jobs can't run until it's fixed.
 4. Virtualization turned off in the BIOS, or another virtualization product (some Android emulators, VirtualBox with
    Hyper-V disabled) taking it over.
 5. Not enough free space on the C: drive for the environment to be created.
+6. Not enough free memory when the environment starts, usually because a game or many browser tabs are open.
 
 ## What to do
 
 <Steps>
+<Step>
+
+### Turn on Virtual Machine Platform
+
+Search Windows for **Turn Windows features on or off**, tick **Virtual Machine Platform** and **Windows Subsystem for
+Linux**, click OK, and restart your PC.
+[Full steps](/guides/your-pc/how-to-enable-virtualization-support-on-your-machine).
+
+</Step>
+<Step>
+
+### Repair WSL itself
+
+Run `wsl --update` as Administrator and reboot. If WSL commands print "The file cannot be accessed by the system",
+repair the package: **Settings > Apps > Installed apps > Windows Subsystem for Linux > Advanced options > Repair**, or
+reinstall it from [Microsoft's WSL releases](https://github.com/microsoft/WSL/releases).
+
+</Step>
+<Step>
+
+### Free up memory
+
+Restart your PC and start Salad before opening games or browsers. If it keeps happening, reset `.wslconfig` (step
+below).
+
+</Step>
+<Step>
+
+### Remove a half-imported environment
+
+If the environment shows up in `wsl -l -v` as **Installing** or won't start, remove it so Salad can import it fresh. In
+PowerShell as Administrator:
+
+```
+wsl --shutdown
+```
+
+```
+wsl --unregister salad-enterprise-linux
+```
+
+If you use more than one Windows account, sign in to the account you first ran Salad on and run the same two commands
+there.
+
+Then start Salad and leave it for 15-20 minutes. Everything inside the environment is Salad's; nothing of yours is lost.
+
+</Step>
 <Step>
 
 ### Reset .wslconfig to Salad's defaults
@@ -52,33 +100,6 @@ Android emulators ([known conflicts](/troubleshooting/container-jobs/virtualizat
 </Step>
 <Step>
 
-### Remove a half-imported environment
-
-If the environment shows up in `wsl -l -v` as **Installing** or won't start, remove it so Salad can import it fresh. In
-PowerShell as Administrator:
-
-```
-wsl --shutdown
-```
-
-```
-wsl --unregister salad-enterprise-linux
-```
-
-Then start Salad and leave it for 15-20 minutes. Everything inside the environment is Salad's; nothing of yours is lost.
-
-</Step>
-<Step>
-
-### Repair WSL itself
-
-Run `wsl --update` as Administrator and reboot. If WSL commands print "The file cannot be accessed by the system",
-repair the package: **Settings > Apps > Installed apps > Windows Subsystem for Linux > Advanced options > Repair**, or
-reinstall it from [Microsoft's WSL releases](https://github.com/microsoft/WSL/releases).
-
-</Step>
-<Step>
-
 ### Last resort: reinstall Salad
 
 Only after the steps above: [uninstall Salad](/guides/using-salad/how-to-uninstall-salad), reboot, reinstall from
@@ -86,6 +107,15 @@ Only after the steps above: [uninstall Salad](/guides/using-salad/how-to-uninsta
 
 </Step>
 </Steps>
+
+### For Salad Support
+
+| WSL error code (logs or Mixpanel)                           | Step                               |
+| ----------------------------------------------------------- | ---------------------------------- |
+| `HCS_E_SERVICE_NOT_AVAILABLE`, `HCS_E_HYPERV_NOT_INSTALLED` | Turn on Virtual Machine Platform   |
+| `REGDB_E_CLASSNOTREG`                                       | Repair WSL itself                  |
+| `ERROR_NO_SYSTEM_RESOURCES`, `0x800705aa`                   | Free up memory                     |
+| `ERROR_FILE_EXISTS`                                         | Remove a half-imported environment |
 
 ## Still stuck?
 

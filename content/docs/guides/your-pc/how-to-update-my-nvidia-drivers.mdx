@@ -20,8 +20,12 @@ latest driver from NVIDIA, and use the clean-installation option so leftovers fr
    ![screenshot of nvidia driver installation options](../../../../content/images/guides/your-pc/how-to-update-your-nvidia-drivers-2.png)
 
 6. When the installation finishes, restart your PC, then start Salad.
+7. Update WSL too. Open PowerShell as Administrator and run `wsl --update`, then `wsl --shutdown`, then start Salad.
+   Salad reaches your GPU through WSL, so a new driver with an old WSL can still fail.
 
 <Callout type="info" title="Still having GPU trouble after updating?">
+
+Open Device Manager > Display adapters and make sure your NVIDIA GPU is listed and enabled.
 
 If Salad still shows a degraded state (for example codes -1, 11 or 19) or GPU performance is reported as low while
 nothing else is running, do a full [GPU driver reinstall](/guides/your-pc/how-to-reinstall-gpu-drivers) with
